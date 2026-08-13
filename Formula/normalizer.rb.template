@@ -1,0 +1,17 @@
+class Normalizer < Formula
+  desc "Normalize text and inspect content evidence safely"
+  homepage "https://github.com/mikakoivisto/normalizer"
+  url "https://github.com/mikakoivisto/normalizer/archive/refs/tags/__TAG__.tar.gz"
+  sha256 "__SHA256__"
+  version "__VERSION__"
+
+  depends_on "rust" => :build
+
+  def install
+    system "cargo", "install", *std_cargo_args(path: ".", locked: true)
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/normalizer --version")
+  end
+end
